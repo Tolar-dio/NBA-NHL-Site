@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-surface-950 text-white antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* NBA Theme */
+  .theme-nba {
+    --sport-primary: #1D428A;
+    --sport-secondary: #C8102E;
+    --sport-accent: #FDB927;
+    --sport-dark: #0C1B3A;
+    --sport-surface: #17275A;
+    --sport-glow: rgba(253, 185, 39, 0.15);
+  }
+
+  /* NHL Theme */
+  .theme-nhl {
+    --sport-primary: #000000;
+    --sport-secondary: #A2AAAD;
+    --sport-accent: #009CDC;
+    --sport-dark: #0A1628;
+    --sport-surface: #141E33;
+    --sport-glow: rgba(0, 156, 220, 0.15);
+  }
+
+  .sport-bg {
+    background-color: var(--sport-dark);
+  }
+
+  .sport-surface {
+    background-color: var(--sport-surface);
+  }
+
+  .sport-accent {
+    color: var(--sport-accent);
+  }
+
+  .sport-accent-bg {
+    background-color: var(--sport-accent);
+  }
+
+  .sport-border {
+    border-color: var(--sport-accent);
+  }
+
+  .sport-glow {
+    box-shadow: 0 0 30px var(--sport-glow);
+  }
+
+  /* Score card styling */
+  .score-card {
+    @apply relative overflow-hidden rounded-xl border border-white/10 transition-all duration-300;
+    background: linear-gradient(135deg, var(--sport-surface) 0%, var(--sport-dark) 100%);
+  }
+
+  .score-card:hover {
+    @apply border-white/20;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+  }
+
+  /* Live indicator */
+  .live-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white;
+  }
+
+  .live-dot {
+    @apply h-2 w-2 rounded-full bg-white;
+    animation: pulse-live 2s ease-in-out infinite;
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply backdrop-blur-md;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Stat bars */
+  .stat-bar {
+    @apply h-1.5 rounded-full;
+    background: linear-gradient(90deg, var(--sport-accent), var(--sport-primary));
+  }
+
+  /* Table styling */
+  .stats-table {
+    @apply w-full text-sm;
+  }
+
+  .stats-table thead th {
+    @apply border-b border-white/10 px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-white/60;
+  }
+
+  .stats-table tbody td {
+    @apply border-b border-white/5 px-3 py-2.5 text-white/90;
+  }
+
+  .stats-table tbody tr:hover {
+    @apply bg-white/5;
+  }
+
+  /* Scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-white/20;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/30;
+  }
+
+  /* Tab styling */
+  .tab-active {
+    @apply relative;
+  }
+
+  .tab-active::after {
+    content: '';
+    @apply absolute bottom-0 left-0 right-0 h-0.5 rounded-full;
+    background-color: var(--sport-accent);
+  }
+
+  /* NBA Court Pattern */
+  .nba-court-bg {
+    background-image:
+      radial-gradient(ellipse at center, rgba(205, 133, 63, 0.08) 0%, transparent 70%),
+      linear-gradient(0deg, rgba(205, 133, 63, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(205, 133, 63, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 30px 30px, 30px 30px;
+  }
+
+  /* NHL Rink Pattern */
+  .nhl-rink-bg {
+    background-image:
+      radial-gradient(ellipse at center, rgba(0, 156, 220, 0.06) 0%, transparent 70%),
+      radial-gradient(circle at 25% 50%, rgba(200, 16, 46, 0.04) 0%, transparent 30%),
+      radial-gradient(circle at 75% 50%, rgba(0, 83, 155, 0.04) 0%, transparent 30%);
+  }
+
+  /* Insight cards */
+  .insight-extraordinary {
+    @apply border-l-4 border-yellow-400 bg-yellow-400/5;
+  }
+
+  .insight-significant {
+    @apply border-l-4 border-blue-400 bg-blue-400/5;
+  }
+
+  .insight-notable {
+    @apply border-l-4 border-white/30 bg-white/5;
+  }
+}
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
